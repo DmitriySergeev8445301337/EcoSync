@@ -434,7 +434,7 @@ class WindowsEcoSyncAgent:
         while True:
             try:
                 logger.info("Подключаюсь к EcoSync Hub: %s", ws_url)
-                async with websockets.connect(ws_url, ping_interval=15, ping_timeout=15, proxy=None) as ws:
+                async with websockets.connect(ws_url, ping_interval=15, ping_timeout=15) as ws:
                     logger.info("✅ Подключено к EcoSync Hub (%s)! Открывай панель: %s", self.host_ip, self.base_url)
                     pub_task = asyncio.create_task(self._state_publisher(ws))
                     clip_task = asyncio.create_task(self._clipboard_watcher(ws))
