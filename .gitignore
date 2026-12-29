@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Android build outputs
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+*.apk
+
+# Local models, audio, and secrets
+*.onnx
+*.onnx.json
+*.ckpt
+*.mp3
+*.wav
+*.m4a
+*.tar.gz
+ai_config.json
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/

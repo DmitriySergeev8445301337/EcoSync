@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080b" />
+  <title>EcoSync</title>
+  <link rel="stylesheet" href="/static/styles.css?v=35" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Main Cockpit Stage -->
+    <div class="stage">
+      <header class="header">
+        <div class="brand-inline">
+          <div class="rail-logo" title="EcoSync">E</div>
+          <div class="header-left">
+            <h1 id="device-title">EcoSync</h1>
+            <p id="device-subtitle">Поиск локального адреса...</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <form id="open-media-url-form" class="quick-url-bar">
+            <input id="media-url-input" type="text" placeholder="Открыть ссылку..." />
+            <button type="submit" class="btn btn-soft" style="padding:6px 11px">ПК</button>
+            <button type="button" id="open-url-phone-btn" class="btn btn-white" style="padding:6px 11px">Тел</button>
+          </form>
+          <button id="hotkeys-btn" class="btn btn-soft" title="Горячие клавиши">Клавиатура</button>
+          <div class="status-chip">
+            <span id="ws-dot" class="dot dot-off"></span>
+            <span id="ws-text">Офлайн</span>
+          </div>
+          <button id="refresh-btn" class="circle-btn" title="Обновить">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="bento-grid">
+        <!-- 1. HERO: Unified Aurora Wave Player (Left 7 cols, stretched with visible Aurora wave at bottom) -->
+        <section class="card hero-player span-7" data-section="media">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Единый плеер</h2>
+              <div id="browser-sync-bar" class="card-sub">YouTube · Яндекс Музыка · Телефон</div>
+            </div>
+            <div id="player-switcher" class="player-switcher"></div>
+          </div>
+
+          <div id="hero-player-body">
+            <div class="empty-state">Запусти видео или музыку на ПК или телефоне</div>
+          </div>
+
+          <svg class="aurora-svg" viewBox="0 0 700 130" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="auroraWave" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#facc15" />
+                <stop offset="50%" stop-color="#fb923c" />
+                <stop offset="100%" stop-color="#f472b6" />
+              </linearGradient>
+            </defs>
+            <path d="M0,74 C140,14 280,122 440,52 C540,10 620,46 700,28 L700,130 L0,130 Z" fill="url(#auroraWave)" />
+          </svg>
+        </section>
+
+        <!-- 2. Right Stack (5 cols): Volume + Compact Handoff + Headphones & Gadgets -->
+        <div class="span-5 control-stack" data-section="media audio">
+          <!-- Volume Capsule (0..100 smooth slider + -5/+5 buttons) -->
+          <section class="card vol-card">
+            <div class="card-head">
+              <h2 class="card-title">Громкость ПК</h2>
+              <div class="vol-header-right">
+                <span class="vol-readout" id="sys-volume-val">50%</span>
+                <button id="mute-btn" class="btn btn-soft">Mute</button>
+              </div>
+            </div>
+            <div class="vol-slider-row">
+              <button id="vol-minus-btn" class="circle-btn" style="width:36px;height:36px" title="-5%">-5</button>
+              <input id="sys-volume" class="vol-range" type="range" min="0" max="100" step="1" value="50" />
+              <button id="vol-plus-btn" class="circle-btn" style="width:36px;height:36px" title="+5%">+5</button>
+            </div>
+          </section>
+
+          <!-- Compact Handoff Card -->
+          <section class="card handoff-compact">
+            <div class="card-head">
+              <h2 class="card-title">Перевод на телефон</h2>
+              <span id="handoff-status-pill" class="handoff-status-pill">Телефон офлайн</span>
+            </div>
+            <div id="handoff-desc" class="card-sub">Пауза на ПК, перевод наушников и открытие трека на телефоне</div>
+            <button id="handoff-phone-btn" class="btn btn-mint" style="width:100%;padding:10px 14px" disabled>
+              Перекинуть плеер и наушники →
+            </button>
+          </section>
+
+          <!-- Headphones & Gadgets right in the free space! -->
+          <section class="card card-audio-wave" id="card-audio">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Наушники и гаджеты</h2>
+                <div class="card-sub">JBL Tune 770NC · Galaxy Buds 2</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center">
+                <button id="bt-exclusive-btn" class="btn btn-mint" title="Отключать Multipoint на JBL (держать строго 1 устройство)">1 устр: ВКЛ</button>
+                <button id="bt-refresh-btn" class="btn btn-soft">Обновить</button>
+              </div>
+            </div>
+            <div id="bt-list" class="bt-dials-grid">
+              <div class="empty-state" style="grid-column:1/-1">Загрузка устройств Bluetooth...</div>
+            </div>
+            <svg class="mint-wave-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="mintWaveGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#6ee7b7" />
+                  <stop offset="50%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+              </defs>
+              <path d="M0,56 C130,108 260,12 400,66 C485,98 545,38 600,48 L600,120 L0,120 Z" fill="url(#mintWaveGrad)" />
+            </svg>
+          </section>
+        </div>
+
+        <!-- 5. Clipboard Widget -->
+        <section class="card span-6" data-section="files">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Общий буфер обмена</h2>
+              <div id="clip-source" class="card-sub">Синхронизация между устройствами</div>
+            </div>
+            <div class="transport-main">
+              <button id="clip-copy-btn" class="btn btn-soft">Копировать</button>
+              <button id="clip-send-btn" class="btn btn-white">Отправить</button>
+            </div>
+          </div>
+          <textarea id="clip-input" class="clip-box" rows="3" placeholder="Вставь текст, ссылку или фото (Ctrl+V)..."></textarea>
+          <div id="clip-image-wrap" class="clip-image-wrap hidden">
+            <img id="clip-image-preview" src="" alt="Изображение из буфера" />
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="card-sub">Изображение в буфере обмена</span>
+              <a id="clip-image-dl" class="btn btn-soft" style="text-decoration:none" href="/api/clipboard/image" download="clipboard.png">Скачать PNG</a>
+            </div>
+          </div>
+          <div id="clip-history" class="chips"></div>
+        </section>
+
+        <!-- 6. File Transfer Widget -->
+        <section class="card span-6" data-section="files">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Передача файлов</h2>
+              <div id="files-count" class="card-sub">0 файлов</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button id="files-paste-btn" class="btn btn-soft" title="Вставить скопированный файл (Ctrl+V)">Вставить</button>
+              <button id="files-clear-btn" class="btn btn-danger" title="Удалить все прикреплённые файлы">Очистить</button>
+            </div>
+          </div>
+
+          <label id="drop-zone" class="drop-tile" for="file-input" tabindex="0">
+            <input id="file-input" type="file" multiple hidden />
+            <div>
+              <div style="font-weight:700;font-size:0.88rem">Перетащи файлы, выбери или Ctrl+V</div>
+              <div class="card-sub">Прямая потоковая отправка по локальной сети</div>
+            </div>
+            <span class="btn btn-mint">Выбрать</span>
+          </label>
+
+          <div id="upload-progress-wrap" class="hidden" style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem">
+              <span id="upload-filename" class="file-name"></span>
+              <span id="upload-percent" style="font-family:monospace">0%</span>
+            </div>
+            <div class="progress-track"><div id="upload-bar" class="progress-bar"></div></div>
+          </div>
+
+          <div id="files-list" class="file-list">
+            <div class="empty-state">Пока нет переданных файлов</div>
+          </div>
+        </section>
+
+        <!-- 7. Gemini AI Assistant (Synced PC <-> Phone + Voice Control) -->
+        <section class="card span-12 ai-card" data-section="ai">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">ИИ-ассистент · Gemini</h2>
+              <div id="ai-status" class="card-sub">Голосовое и текстовое управление · общий чат ПК ↔ Телефон</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <select id="ai-voice-select" class="ai-voice-select" title="Выбор голоса ассистента">
+                <option value="fish">Fish Audio · Джарвис</option>
+                <option value="ru-RU-SvetlanaNeural">Ирина · обычный</option>
+                <option value="ru-RU-SvetlanaNeural:fast">Ирина · живой</option>
+                <option value="ru-RU-SvetlanaNeural:calm">Ирина · спокойный</option>
+                <option value="ru-RU-DmitryNeural">Дмитрий · обычный</option>
+                <option value="ru-RU-DmitryNeural:fast">Дмитрий · бодрый</option>
+                <option value="ru-RU-DmitryNeural:deep">Дмитрий · спокойный</option>
+              </select>
+              <button id="ai-tts-toggle" class="btn btn-mint" title="Режим диалога: ИИ автоматически отвечает голосом на текст и на зажатие V">💬 Диалог: ВКЛ</button>
+              <button id="ai-key-toggle" class="btn btn-soft">Ключ API</button>
+              <button id="ai-clear-btn" class="btn btn-soft">Очистить</button>
+            </div>
+          </div>
+
+          <form id="ai-config-bar" class="ai-config-bar hidden">
+            <input id="ai-api-key-input" type="password" placeholder="Gemini API Key (AIza...)" autocomplete="off" />
+            <input id="ai-model-input" type="text" value="gemini-3.5-flash-lite" placeholder="gemini-3.5-flash-lite" style="max-width:190px" />
+            <input id="ai-fish-key-input" type="password" placeholder="Fish Audio API Key" autocomplete="off" />
+            <input id="ai-fish-voice-input" type="text" placeholder="Fish Voice ID или ссылка (fish.audio/m/...)" autocomplete="off" />
+            <button type="submit" class="btn btn-mint">Сохранить</button>
+          </form>
+
+          <div id="ai-messages" class="ai-messages">
+            <div class="empty-state">Скажи или напиши команду — например: «перекинь наушники на телефон», «громкость 40%» или «прикрепи файл из буфера»</div>
+          </div>
+
+          <div class="ai-chips">
+            <button type="button" class="chip" data-ai-prompt="Перекинь наушники на телефон">Наушники → Тел</button>
+            <button type="button" class="chip" data-ai-prompt="Перекинь наушники на ПК">Наушники → ПК</button>
+            <button type="button" class="chip" data-ai-prompt="Прикрепи файл из буфера обмена">Прикрепить из буфера</button>
+            <button type="button" class="chip" data-ai-prompt="Поставь паузу">Пауза</button>
+          </div>
+
+          <form id="ai-chat-form" class="ai-input-row">
+            <button type="button" id="ai-voice-btn" class="btn btn-aurora" title="Удерживай кнопку или клавишу V (М), чтобы говорить">🎙️ Удерживай (V)</button>
+            <input id="ai-chat-input" type="text" placeholder="Напиши Gemini или удерживай V чтобы говорить..." autocomplete="off" />
+            <button type="submit" id="ai-send-btn" class="btn btn-white">Отправить</button>
+          </form>
+        </section>
+
+        <!-- 8. Network & Peers -->
+        <section class="card span-12" data-section="network">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Устройства в локальной сети</h2>
+              <div id="local-urls" class="card-sub"></div>
+            </div>
+          </div>
+          <div id="peers-list" class="peer-grid">
+            <div class="empty-state" style="grid-column:1/-1">Другие ПК/ноутбуки с EcoSync пока не обнаружены</div>
+          </div>
+          <form id="manual-peer-form" class="peer-input-row">
+            <input id="peer-ip" type="text" placeholder="Добавить ПК/ноут по IP (например 192.168.1.50)" required />
+            <input id="peer-port" type="number" value="8765" min="1" max="65535" />
+            <button type="submit" class="btn btn-white">Добавить</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="hotkeys-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 class="card-title">Горячие клавиши EcoSync</h2>
+        <button id="hotkeys-close-btn" class="btn btn-soft">Закрыть</button>
+      </div>
+      <div class="hk-list">
+        <div class="hk-row"><span>Пауза / Играть (активный плеер)</span><span class="kbd">Space / K</span></div>
+        <div class="hk-row"><span>Перемотать назад / вперёд 10с</span><span class="kbd">← / → (J / L)</span></div>
+        <div class="hk-row"><span>Предыдущий / следующий трек</span><span class="kbd">Shift+← / Shift+→ (P / N)</span></div>
+        <div class="hk-row"><span>Громкость ПК +5% / -5%</span><span class="kbd">↑ / ↓</span></div>
+        <div class="hk-row"><span>Выключить / включить звук (Mute)</span><span class="kbd">M</span></div>
+        <div class="hk-row"><span>Перекинуть плеер и наушники на телефон</span><span class="kbd">H</span></div>
+        <div class="hk-row"><span>Перекинуть плеер и наушники на ПК</span><span class="kbd">G</span></div>
+        <div class="hk-row"><span>Перекинуть ТОЛЬКО наушники (ПК ↔ Телефон)</span><span class="kbd">S</span></div>
+        <div class="hk-row"><span>Переключить 1-е / 2-е / 3-е наушники</span><span class="kbd">1 / 2 / 3</span></div>
+        <div class="hk-row"><span>Говорить с Gemini (удерживать)</span><span class="kbd">V (М)</span></div>
+      </div>
+      <div class="card-sub">
+        Глобальные клавиши Linux Mint (работают из любого окна): запусти <code>daemon/install_mint_hotkeys.sh</code>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js?v=43"></script>
+</body>
+</html>

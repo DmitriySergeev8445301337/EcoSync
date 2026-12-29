@@ -1,0 +1,16 @@
+[project]
+name = "ecosync-daemon"
+version = "0.1.0"
+description = "Local ecosystem daemon for Linux Mint and Android"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "websockets>=11.0",
+    "aiofiles>=23.0",
+    "pydantic>=1.10",
+    "python-multipart>=0.0.6",
+]
+
+[project.scripts]
+ecosync = "ecosync.app:main"

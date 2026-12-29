@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "EcoSync Media Bridge",
+  "version": "0.1.0",
+  "description": "Синхронизирует ссылку и время воспроизведения YouTube, Яндекс Музыки и VK с локальным EcoSync.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ecosync-bridge@local.ecosync",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": [],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://music.yandex.ru/*",
+        "https://music.yandex.by/*",
+        "https://music.yandex.kz/*",
+        "https://vk.com/*",
+        "https://vkvideo.ru/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
